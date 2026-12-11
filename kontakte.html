@@ -316,7 +316,6 @@
         document.getElementById('contactForm').addEventListener('submit', async function(e) {
             e.preventDefault();
 
-            // Honeypot-Prüfung gegen Bots
             if (document.getElementById('cHoney').value !== '') return;
 
             const btn = document.getElementById('cSubmitBtn');
@@ -333,14 +332,21 @@
             btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Wird gesendet...';
             alertBox.classList.add('hidden');
 
+            let mailSent = false;
+            let dbSaved = false;
+            let lastError = '';
+
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 8000);
+
             try {
-                // 1. E-Mail direkt an kray-fuer-alle@gmx.de über FormSubmit senden
                 const mailResponse = await fetch('https://formsubmit.co/ajax/kray-fuer-alle@gmx.de', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
                         'Accept': 'application/json'
                     },
+                    signal: controller.signal,
                     body: JSON.stringify({
                         _subject: `[KrayFürAlle Kontakt] ${kategorie}: ${betreff}`,
                         _replyto: email,
@@ -354,12 +360,21 @@
                     })
                 });
 
-                if (!mailResponse.ok) {
-                    throw new Error('E-Mail-Dienst antwortet nicht.');
-                }
+                clearTimeout(timeoutId);
 
-                // 2. Zusätzlich Backup in Supabase speichern (falls Tabelle vorhanden)
-                await supabaseClient
+                if (mailResponse.ok) {
+                    mailSent = true;
+                } else {
+                    lastError = `Mail-Status ${mailResponse.status}`;
+                }
+            } catch (mailErr) {
+                clearTimeout(timeoutId);
+                console.warn('FormSubmit-Versand fehlgeschlagen oder blockiert:', mailErr);
+                lastError = mailErr.name === 'AbortError' ? 'Zeitüberschreitung beim Mail-Dienst' : mailErr.message;
+            }
+
+            try {
+                const { error: dbError } = await supabaseClient
                     .from('kontaktanfragen')
                     .insert([{
                         name,
@@ -370,21 +385,33 @@
                         nachricht
                     }]);
 
-                alertBox.innerHTML = '<i class="fa-solid fa-circle-check"></i> <strong>Vielen Dank!</strong> Deine Nachricht wurde per E-Mail an <strong>kray-fuer-alle@gmx.de</strong> gesendet. Wir melden uns in Kürze bei dir.';
+                if (dbError) {
+                    throw dbError;
+                }
+                dbSaved = true;
+            } catch (dbErr) {
+                console.error('Supabase-Insert fehlgeschlagen:', dbErr);
+                if (!lastError) lastError = dbErr.message;
+            }
+
+            if (mailSent || dbSaved) {
+                alertBox.innerHTML = mailSent
+                    ? '<i class="fa-solid fa-circle-check"></i> <strong>Vielen Dank!</strong> Deine Nachricht wurde an <strong>kray-fuer-alle@gmx.de</strong> gesendet. Wir melden uns in Kürze bei dir.'
+                    : '<i class="fa-solid fa-circle-check"></i> <strong>Vielen Dank!</strong> Deine Nachricht wurde gespeichert. Wir melden uns in Kürze bei dir.';
                 alertBox.className = 'alert alert-success';
                 alertBox.classList.remove('hidden');
 
                 document.getElementById('contactForm').reset();
                 toggleConditionalHint();
-            } catch (err) {
-                console.error('Fehler beim Senden:', err);
-                alertBox.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> Der automatische Versand hat gerade nicht geklappt. Du kannst uns deine Nachricht aber direkt per Mail an <a href="mailto:kray-fuer-alle@gmx.de?subject=${encodeURIComponent(betreff)}&body=${encodeURIComponent(nachricht)}" style="font-weight: 700; color: inherit;">kray-fuer-alle@gmx.de</a> schicken.`;
+            } else {
+                const mailtoBody = `Name: ${name}\nE-Mail: ${email}\nTelefon: ${telefon || '-'}\nKategorie: ${kategorie}\n\n${nachricht}`;
+                alertBox.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> Der automatische Versand hat gerade nicht geklappt (${lastError || 'Netzwerk/Blocker'}). Du kannst uns deine Nachricht aber direkt per Mail an <a href="mailto:kray-fuer-alle@gmx.de?subject=${encodeURIComponent(betreff)}&body=${encodeURIComponent(mailtoBody)}" style="font-weight: 700; color: inherit;">kray-fuer-alle@gmx.de</a> schicken.`;
                 alertBox.className = 'alert alert-error';
                 alertBox.classList.remove('hidden');
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Nachricht absenden';
             }
+
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Nachricht absenden';
         });
     </script>
 </body>
