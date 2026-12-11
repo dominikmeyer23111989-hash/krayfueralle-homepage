@@ -305,6 +305,18 @@
             }
         });
 
+        function formatDateRange(startStr, endStr) {
+            if (!startStr) return 'Demnächst';
+            const startFormatted = new Date(startStr).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+            if (endStr && endStr !== startStr) {
+                const endFormatted = new Date(endStr).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+                if (startFormatted !== endFormatted) {
+                    return `${startFormatted} – ${endFormatted}`;
+                }
+            }
+            return startFormatted;
+        }
+
         // --- Automatischer Seitenaufruf-Tracker ---
         document.addEventListener('DOMContentLoaded', async function() {
             if (typeof supabaseClient !== 'undefined') {
@@ -458,7 +470,7 @@
                 }
             }
 
-            // --- 2. ZUKÜNFTIGE TERMINE LADEN ---
+            // --- 2. ZUKÜNFTIGE TERMINE LADEN (mit Mehrtages-Unterstützung) ---
             const previewGrid = document.getElementById('eventsPreviewGrid');
             let combinedEvents = [];
             
@@ -471,11 +483,15 @@
                     eventsData.forEach(evt => {
                         if (evt.start_datum) {
                             const evtDate = new Date(evt.start_datum);
-                            if (evtDate >= today) {
+                            const endDate = evt.end_datum ? new Date(evt.end_datum) : null;
+                            const checkDate = endDate || evtDate;
+
+                            if (checkDate >= today) {
                                 combinedEvents.push({
                                     title: evt.name || 'Veranstaltung',
                                     dateObj: evtDate,
-                                    dateStr: evt.start_datum,
+                                    startDateStr: evt.start_datum,
+                                    endDateStr: evt.end_datum || '',
                                     ort: evt.ort || 'Kray',
                                     type: 'Event'
                                 });
@@ -489,13 +505,18 @@
                 const { data: termineData } = await supabaseClient.from('termine').select('*');
                 if (termineData) {
                     termineData.forEach(term => {
-                        if (term.datum) {
-                            const termDate = new Date(term.datum);
-                            if (termDate >= today) {
+                        const startDateVal = term.start_datum || term.datum;
+                        if (startDateVal) {
+                            const termDate = new Date(startDateVal);
+                            const endDate = term.end_datum ? new Date(term.end_datum) : null;
+                            const checkDate = endDate || termDate;
+
+                            if (checkDate >= today) {
                                 combinedEvents.push({
                                     title: term.titel || 'Termin',
                                     dateObj: termDate,
-                                    dateStr: term.datum,
+                                    startDateStr: startDateVal,
+                                    endDateStr: term.end_datum || '',
                                     ort: term.ort || 'Kray',
                                     type: 'Termin'
                                 });
@@ -519,7 +540,7 @@
                 } else {
                     let eventsHtml = '';
                     upcoming.forEach(item => {
-                        const formattedDate = item.dateObj.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
+                        const formattedDate = formatDateRange(item.startDateStr, item.endDateStr);
 
                         eventsHtml += `
                             <div class="card">
@@ -619,9 +640,9 @@
             const query = msg.toLowerCase();
 
             if (query.includes('termin') || query.includes('veranstaltung') || query.includes('wann')) {
-                const { data: events } = await supabaseClient.from('events').select('name, start_datum').limit(3);
+                const { data: events } = await supabaseClient.from('events').select('name, start_datum, end_datum').limit(3);
                 if (events && events.length > 0) {
-                    reply = "📅 <b>Anstehende Termine:</b><br>" + events.map(e => `• ${e.name} (${e.start_datum || 'Demnächst'})`).join('<br>');
+                    reply = "📅 <b>Anstehende Termine:</b><br>" + events.map(e => `• ${e.name} (${formatDateRange(e.start_datum, e.end_datum)})`).join('<br>');
                 } else {
                     reply = "Derzeit stehen keine Termine im Kalender.";
                 }
