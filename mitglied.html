@@ -132,8 +132,7 @@
             <div class="download-box">
                 <h3><i class="fa-solid fa-file-pdf" style="color: #dc2626; margin-right: 0.4rem;"></i> Mitgliedsantrag als PDF</h3>
                 <p>Lade dir unseren Aufnahmeantrag herunter, fülle ihn bequem am PC oder handschriftlich aus und schicke ihn uns per Mail oder Post zu.</p>
-                <!-- Wichtig: Lade die PDF im Hauptverzeichnis hoch unter dem Namen mitgliedsantrag.pdf -->
-                <a href="mitgliedsantrag.pdf" target="_blank" class="btn-download">
+                <a href="https://ythubjdnercyeyfedsam.supabase.co/storage/v1/object/public/dokumente/mitgliedsantrag.pdf" target="_blank" rel="noopener noreferrer" class="btn-download">
                     <i class="fa-solid fa-download"></i> Antrag herunterladen (PDF)
                 </a>
             </div>
@@ -170,7 +169,6 @@
                 if (raten && raten.length > 0) {
                     let ratesHtml = '';
 
-                    // Wir suchen gezielt nach dem Standard-Mitgliedsbeitrag
                     const standardRate = raten.find(r => r.typ.toLowerCase().includes('mitglied') && !r.typ.toLowerCase().includes('familie') && !r.typ.toLowerCase().includes('kind'));
 
                     if (standardRate) {
@@ -183,7 +181,6 @@
                         `;
                     }
 
-                    // Familien- und Kindertarife fest als "Auf Anfrage" anzeigen
                     ratesHtml += `
                         <div class="rate-card">
                             <div class="rate-title">Familien- & Kindertarif</div>
