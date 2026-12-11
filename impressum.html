@@ -1,76 +1,86 @@
-<!DOCTYPE html>
-<html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Impressum – KrayFürAlle e.V.</title>
-    <link rel="icon" href="data:,">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
-    <style>
-        :root { --primary-color: #2563eb; --bg-color: #f8fafc; --card-bg: #ffffff; --text-main: #0f172a; --text-muted: #64748b; --border-color: #e2e8f0; }
-        * { box-sizing: border-box; }
-        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: #334155; margin: 0; padding: 0; line-height: 1.7; }
-        .container { max-width: 800px; margin: 3rem auto; padding: 0 1.5rem; }
-        .card { background: var(--card-bg); border-radius: 16px; padding: 2.5rem; border: 1px solid var(--border-color); box-shadow: 0 4px 20px -2px rgba(0,0,0,0.05); }
-        h1 { font-size: 2rem; color: var(--text-main); margin-top: 0; margin-bottom: 1.5rem; font-weight: 700; }
-        h3 { color: var(--primary-color); font-size: 1.1rem; margin-top: 1.5rem; margin-bottom: 0.4rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.3rem; }
-        .impressum-block { white-space: pre-line; color: var(--text-main); font-size: 0.95rem; margin-bottom: 1rem; }
-    </style>
-</head>
-<body>
+<section class="impressum-content">
+  <h1>Impressum</h1>
 
-    <div data-include="components/navbar.html"></div>
+  <h2>Angaben gemäß § 5 DDG</h2>
+  <p>
+    <strong>Kray für alle e.V.</strong><br>
+    Schwelmhöfe 33<br>
+    45307 Essen
+  </p>
 
-    <main class="container">
-        <div class="card">
-            <h1 id="pageTitle">Impressum</h1>
-            <div id="impressumContainer">
-                <p style="color: var(--text-muted);"><i class="fa-solid fa-spinner fa-spin"></i> Lade Impressum...</p>
-            </div>
-        </div>
-        <div style="text-align: center; margin-top: 2rem;">
-            <a href="index.html" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;"><i class="fa-solid fa-arrow-left"></i> Zurück zur Startseite</a>
-        </div>
-    </main>
+  <p>
+    <strong>Vertreten durch den Vorstand:</strong><br>
+    Jens Ebert, 1. Vorsitzender<br>
+    Stefan Behmenburg, 2. Vorsitzender<br>
+    Carsten Belitz, Schriftführer
+  </p>
 
-    <div data-include="components/footer.html"></div>
+  <h2>Kontakt</h2>
+  <p>
+    Telefon: <a href="tel:+4917660127567">0176 60127567</a><br>
+    E-Mail: <a href="mailto:kray-fuer-alle@gmx.de">kray-fuer-alle@gmx.de</a><br>
+    Website: <a href="https://www.kray-für-alle.de">www.kray-für-alle.de</a>
+  </p>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="js/include.js"></script>
-    <script>
-        const SUPABASE_URL = 'https://ythubjdnercyeyfedsam.supabase.co';
-        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl0aHViamRuZXJjeWV5ZmVkc2FtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM1MjgzNTgsImV4cCI6MjA5OTEwNDM1OH0.loeU2abylobRmPJvuHwdZLbHNyTL4qlKOtIRk-qZp34';
-        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  <h2>Registereintrag</h2>
+  <p>
+    Eintragung im Vereinsregister.<br>
+    Registergericht: Amtsgericht Essen<br>
+    Registernummer: VR 6578
+  </p>
 
-        document.addEventListener('DOMContentLoaded', async function() {
-            try {
-                const { data, error } = await supabaseClient
-                    .from('site_content')
-                    .select('*')
-                    .eq('id', 'impressum')
-                    .single();
+  <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+  <p>
+    Jens Ebert, 1. Vorsitzender<br>
+    Schwelmhöfe 33<br>
+    45307 Essen
+  </p>
 
-                if (error) throw error;
+  <h2>Verbraucherstreitbeilegung / Universalschlichtungsstelle</h2>
+  <p>
+    Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer
+    Verbraucherschlichtungsstelle teilzunehmen.
+  </p>
 
-                if (data && data.daten) {
-                    document.getElementById('pageTitle').textContent = data.titel || 'Impressum';
-                    const d = data.daten;
+  <h2>Haftung für Inhalte</h2>
+  <p>
+    Als Diensteanbieter sind wir gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen Seiten nach den
+    allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 DDG sind wir als Diensteanbieter jedoch nicht
+    verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen
+    zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.
+  </p>
+  <p>
+    Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen
+    Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt
+    der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden von entsprechenden
+    Rechtsverletzungen werden wir diese Inhalte umgehend entfernen.
+  </p>
 
-                    let html = '';
-                    if (d.allgemein) html += `<h3>Allgemein</h3><div class="impressum-block">${d.allgemein}</div>`;
-                    if (d.kontakt) html += `<h3>Kontakt</h3><div class="impressum-block">${d.kontakt}</div>`;
-                    if (d.mstv) html += `<h3>Verantwortlicher i.S.d. § 18 Abs. 2 MStV</h3><div class="impressum-block">${d.mstv}</div>`;
-                    if (d.redaktion) html += `<h3>Redaktion</h3><div class="impressum-block">${d.redaktion}</div>`;
-                    if (d.technik) html += `<h3>Technische Betreuung</h3><div class="impressum-block">${d.technik}</div>`;
-                    if (d.schlichtung) html += `<h3>Streitbeilegung / Verbraucherschlichtung</h3><div class="impressum-block">${d.schlichtung}</div>`;
+  <h2>Haftung für Links</h2>
+  <p>
+    Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben.
+    Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der
+    verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich. Die
+    verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft.
+    Rechtswidrige Inhalte waren zum Zeitpunkt der Verlinkung nicht erkennbar.
+  </p>
+  <p>
+    Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist jedoch ohne konkrete Anhaltspunkte
+    einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige
+    Links umgehend entfernen.
+  </p>
 
-                    document.getElementById('impressumContainer').innerHTML = html;
-                }
-            } catch (err) {
-                document.getElementById('impressumContainer').innerHTML = '<p>Das Impressum konnte im Moment nicht geladen werden.</p>';
-            }
-        });
-    </script>
-</body>
-</html>
+  <h2>Urheberrecht</h2>
+  <p>
+    Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen
+    Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der
+    Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers.
+    Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet.
+  </p>
+  <p>
+    Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter
+    beachtet. Insbesondere werden Inhalte Dritter als solche gekennzeichnet. Sollten Sie trotzdem auf eine
+    Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden Hinweis. Bei Bekanntwerden
+    von Rechtsverletzungen werden wir derartige Inhalte umgehend entfernen.
+  </p>
+</section>
