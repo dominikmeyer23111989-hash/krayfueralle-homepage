@@ -1,204 +1,101 @@
-<!-- Admin-Bereich: Impressum, Datenschutz & Mitgliedsantrag -->
-<div class="card" style="margin-top: 2rem;">
-    <h2><i class="fa-solid fa-scale-balanced"></i> Impressum, Datenschutz & Formulare</h2>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datenschutzerklärung – KrayFürAlle e.V.</title>
+    <link rel="icon" href="data:,">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous">
+    
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
 
-    <div style="margin-bottom: 2rem;">
-        <label for="siteContentSelect" style="font-weight: 600;">Bereich auswählen:</label>
-        <select id="siteContentSelect" onchange="loadSiteContent()" style="width: 100%; padding: 0.6rem; margin: 0.5rem 0 1rem 0; border-radius: 8px; border: 1px solid #cbd5e1;">
-            <option value="impressum">Impressum</option>
-            <option value="datenschutz">Datenschutz</option>
-        </select>
+        * { box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg-color); color: #334155; margin: 0; padding: 0; line-height: 1.7; }
 
-        <div class="form-group">
-            <label for="scTitel">Seitentitel:</label>
-            <input type="text" id="scTitel" placeholder="z. B. Impressum oder Datenschutzerklärung">
+        .container { max-width: 800px; margin: 3rem auto; padding: 0 1.5rem; }
+        
+        .card { background: var(--card-bg); border-radius: 16px; padding: 2.5rem; border: 1px solid var(--border-color); box-shadow: 0 4px 20px -2px rgba(0,0,0,0.05); }
+        
+        h1 { color: var(--text-main); font-weight: 700; font-size: 2rem; margin-top: 0; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
+        h2 { color: var(--text-main); font-weight: 600; font-size: 1.25rem; margin-top: 1.75rem; margin-bottom: 0.5rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.3rem; }
+        
+        p { margin-top: 0; margin-bottom: 1rem; white-space: pre-line; }
+
+        .back-link { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--text-muted); text-decoration: none; font-weight: 500; margin-top: 2rem; transition: color 0.2s; }
+        .back-link:hover { color: var(--primary-color); }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="card">
+            <h1><i class="fa-solid fa-user-shield" style="color: var(--primary-color);"></i> <span id="dsTitelText">Datenschutzerklärung</span></h1>
+            
+            <div id="dsContent">
+                <p style="color: var(--text-muted);">Lade Datenschutzerklärung...</p>
+            </div>
+
+            <a href="index.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Zurück zur Startseite</a>
         </div>
-
-        <!-- Impressum-Felder -->
-        <div id="impressumFields">
-            <div class="form-group">
-                <label for="impAllgemein">Allgemein:</label>
-                <textarea id="impAllgemein" rows="3"></textarea>
-            </div>
-            <div class="form-group">
-                <label for="impKontakt">Kontakt:</label>
-                <textarea id="impKontakt" rows="3"></textarea>
-            </div>
-            <div class="form-group">
-                <label for="impMstv">Verantwortlicher i.S.d. § 18 Abs. 2 MStV:</label>
-                <textarea id="impMstv" rows="2"></textarea>
-            </div>
-            <div class="form-group">
-                <label for="impRedaktion">Redaktion:</label>
-                <textarea id="impRedaktion" rows="2"></textarea>
-            </div>
-            <div class="form-group">
-                <label for="impTechnik">Technische Betreuung:</label>
-                <textarea id="impTechnik" rows="2"></textarea>
-            </div>
-            <div class="form-group">
-                <label for="impSchlichtung">Streitbeilegung / Verbraucherschlichtung:</label>
-                <textarea id="impSchlichtung" rows="2"></textarea>
-            </div>
-        </div>
-
-        <!-- Datenschutz-Felder (passend zu datenschutz.html) -->
-        <div id="datenschutzFields" style="display: none;">
-            <div class="form-group">
-                <label for="dsVerantwortlicher">1. Verantwortlicher:</label>
-                <textarea id="dsVerantwortlicher" rows="3"></textarea>
-            </div>
-            <div class="form-group">
-                <label for="dsErhebung">2. Datenerfassung & Server-Logfiles:</label>
-                <textarea id="dsErhebung" rows="4"></textarea>
-            </div>
-            <div class="form-group">
-                <label for="dsCookies">3. Cookies & Analyse-Tools:</label>
-                <textarea id="dsCookies" rows="4"></textarea>
-            </div>
-            <div class="form-group">
-                <label for="dsRechte">4. Ihre Rechte:</label>
-                <textarea id="dsRechte" rows="4"></textarea>
-            </div>
-            <div class="form-group">
-                <label for="dsKontakt">5. Ansprechpartner / Kontakt:</label>
-                <textarea id="dsKontakt" rows="3"></textarea>
-            </div>
-        </div>
-
-        <button type="button" onclick="saveSiteContent()" class="btn-primary">
-            <i class="fa-solid fa-floppy-disk"></i> Speichern
-        </button>
-        <p id="scStatus" style="margin-top: 0.5rem; font-size: 0.9rem; font-weight: 600;"></p>
     </div>
 
-    <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 2rem 0;">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const SUPABASE_URL = 'https://ythubjdnercyeyfedsam.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl0aHViamRuZXJjeWV5ZmVkc2FtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM1MjgzNTgsImV4cCI6MjA5OTEwNDM1OH0.loeU2abylobRmPJvuHwdZLbHNyTL4qlKOtIRk-qZp34';
+        
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    <!-- PDF-Upload für Mitgliedsantrag -->
-    <div>
-        <h3><i class="fa-solid fa-file-pdf"></i> Mitgliedsantrag hochladen (PDF)</h3>
-        <p style="font-size: 0.9rem; color: #64748b;">Speichert die Datei als <code>mitgliedsantrag.pdf</code> im Bucket <code>dokumente</code>.</p>
-        <input type="file" id="antragPdfInput" accept="application/pdf" style="margin-bottom: 1rem; display: block;">
-        <button type="button" onclick="uploadAntragPdf()" class="btn-primary" style="background: #0d9488;">
-            <i class="fa-solid fa-cloud-arrow-up"></i> Antragsformular hochladen
-        </button>
-        <p id="uploadStatus" style="margin-top: 0.5rem; font-size: 0.9rem; font-weight: 600;"></p>
-    </div>
-</div>
-
-<script>
-    document.addEventListener('DOMContentLoaded', () => {
-        if (document.getElementById('siteContentSelect')) {
-            loadSiteContent();
-        }
-    });
-
-    function toggleLegalFields(id) {
-        const isImpressum = id === 'impressum';
-        document.getElementById('impressumFields').style.display = isImpressum ? 'block' : 'none';
-        document.getElementById('datenschutzFields').style.display = isImpressum ? 'none' : 'block';
-    }
-
-    async function loadSiteContent() {
-        const id = document.getElementById('siteContentSelect').value;
-        const statusEl = document.getElementById('scStatus');
-        toggleLegalFields(id);
-        statusEl.innerText = '';
-
-        const { data, error } = await supabaseClient
-            .from('site_content')
-            .select('*')
-            .eq('id', id)
-            .single();
-
-        if (error && error.code !== 'PGRST116') {
-            statusEl.style.color = '#dc2626';
-            statusEl.innerText = 'Fehler beim Laden: ' + error.message;
-            return;
+        function appendSection(parent, heading, text) {
+            const h2 = document.createElement('h2');
+            h2.textContent = heading;
+            const p = document.createElement('p');
+            p.textContent = text || 'Angaben folgen.';
+            parent.appendChild(h2);
+            parent.appendChild(p);
         }
 
-        document.getElementById('scTitel').value = data?.titel || (id === 'impressum' ? 'Impressum' : 'Datenschutzerklärung');
-        const d = data?.daten || {};
+        async function loadDatenschutz() {
+            const contentDiv = document.getElementById('dsContent');
+            try {
+                const { data, error } = await supabaseClient
+                    .from('site_content')
+                    .select('*')
+                    .eq('id', 'datenschutz')
+                    .single();
 
-        if (id === 'impressum') {
-            document.getElementById('impAllgemein').value = d.allgemein || '';
-            document.getElementById('impKontakt').value = d.kontakt || '';
-            document.getElementById('impMstv').value = d.mstv || '';
-            document.getElementById('impRedaktion').value = d.redaktion || '';
-            document.getElementById('impTechnik').value = d.technik || '';
-            document.getElementById('impSchlichtung').value = d.schlichtung || '';
-        } else {
-            document.getElementById('dsVerantwortlicher').value = d.verantwortlicher || '';
-            document.getElementById('dsErhebung').value = d.erhebung || '';
-            document.getElementById('dsCookies').value = d.cookies || '';
-            document.getElementById('dsRechte').value = d.rechte || '';
-            document.getElementById('dsKontakt').value = d.kontakt || '';
-        }
-    }
+                if (error || !data) {
+                    contentDiv.innerHTML = '<p style="color: #991b1b;">Datenschutzerklärung konnte nicht geladen werden.</p>';
+                    return;
+                }
 
-    async function saveSiteContent() {
-        const id = document.getElementById('siteContentSelect').value;
-        const titel = document.getElementById('scTitel').value.trim() || (id === 'impressum' ? 'Impressum' : 'Datenschutzerklärung');
-        const statusEl = document.getElementById('scStatus');
+                if (data.titel) {
+                    document.getElementById('dsTitelText').textContent = data.titel;
+                }
 
-        const daten = id === 'impressum'
-            ? {
-                allgemein: document.getElementById('impAllgemein').value,
-                kontakt: document.getElementById('impKontakt').value,
-                mstv: document.getElementById('impMstv').value,
-                redaktion: document.getElementById('impRedaktion').value,
-                technik: document.getElementById('impTechnik').value,
-                schlichtung: document.getElementById('impSchlichtung').value
+                const d = data.daten || {};
+                contentDiv.innerHTML = '';
+
+                appendSection(contentDiv, '1. Verantwortlicher', d.verantwortlicher);
+                appendSection(contentDiv, '2. Datenerfassung & Server-Logfiles', d.erhebung);
+                appendSection(contentDiv, '3. Cookies & Analyse-Tools', d.cookies);
+                appendSection(contentDiv, '4. Ihre Rechte', d.rechte);
+                appendSection(contentDiv, '5. Ansprechpartner / Kontakt', d.kontakt);
+            } catch (err) {
+                contentDiv.innerHTML = '<p style="color: #991b1b;">Fehler beim Laden des Inhalts.</p>';
             }
-            : {
-                verantwortlicher: document.getElementById('dsVerantwortlicher').value,
-                erhebung: document.getElementById('dsErhebung').value,
-                cookies: document.getElementById('dsCookies').value,
-                rechte: document.getElementById('dsRechte').value,
-                kontakt: document.getElementById('dsKontakt').value
-            };
-
-        const { error } = await supabaseClient
-            .from('site_content')
-            .upsert({ id: id, titel: titel, daten: daten });
-
-        if (!error) {
-            statusEl.style.color = '#059669';
-            statusEl.innerText = '✅ Gespeichert!';
-        } else {
-            statusEl.style.color = '#dc2626';
-            statusEl.innerText = '❌ Fehler beim Speichern: ' + error.message;
-        }
-    }
-
-    async function uploadAntragPdf() {
-        const fileInput = document.getElementById('antragPdfInput');
-        const statusEl = document.getElementById('uploadStatus');
-
-        if (!fileInput.files || fileInput.files.length === 0) {
-            statusEl.style.color = '#dc2626';
-            statusEl.innerText = 'Bitte zuerst eine PDF-Datei auswählen.';
-            return;
         }
 
-        const file = fileInput.files[0];
-        statusEl.style.color = '#2563eb';
-        statusEl.innerText = 'Lade PDF hoch...';
-
-        const { error } = await supabaseClient.storage
-            .from('dokumente')
-            .upload('mitgliedsantrag.pdf', file, {
-                cacheControl: '0',
-                upsert: true
-            });
-
-        if (!error) {
-            statusEl.style.color = '#059669';
-            statusEl.innerText = '✅ Mitgliedsantrag hochgeladen!';
-            fileInput.value = '';
-        } else {
-            statusEl.style.color = '#dc2626';
-            statusEl.innerText = '❌ Upload fehlgeschlagen: ' + error.message;
-        }
-    }
-</script>
+        loadDatenschutz();
+    </script>
+</body>
+</html>
