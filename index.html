@@ -207,18 +207,37 @@
             </div>
         </section>
 
-        <!-- Facebook Feed Integration (Getrennt von Vereins-News) -->
-        <section class="section">
+        <!-- Facebook Page Plugin (2-Klick-Datenschutz-Lösung) -->
+        <section class="section" id="facebook-section">
             <div class="section-header">
                 <h2 class="section-title"><i class="fa-brands fa-facebook" style="color: #1877f2;"></i> Aktuelles von Facebook</h2>
                 <p class="section-subtitle">Die neuesten Beiträge direkt von unserer Facebook-Seite.</p>
             </div>
 
-            <div id="facebookPostsGrid" class="grid-3">
-                <div class="card" style="text-align: center; color: var(--text-muted); padding: 3rem; grid-column: 1 / -1;">
-                    <i class="fa-solid fa-spinner fa-spin" style="font-size: 1.5rem; margin-bottom: 0.5rem;"></i>
-                    <p style="margin: 0;">Lade Facebook-Beiträge...</p>
+            <div style="max-width: 560px; margin: 0 auto; background: #ffffff; border: 1px solid var(--border-color); border-radius: 16px; padding: 1.75rem; box-shadow: 0 4px 20px -2px rgba(0,0,0,0.03);">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem;">
+                    <span style="font-weight: 700; color: var(--text-main); font-size: 1rem;">
+                        <i class="fa-brands fa-facebook" style="color: #1877f2;"></i> KrayFürAlle e.V.
+                    </span>
+                    <a href="https://www.facebook.com/p/Kray-f%C3%BCr-Alle-61589548116172/" target="_blank" rel="noopener noreferrer" style="font-size: 0.9rem; color: var(--primary-color); font-weight: 600; text-decoration: none;">
+                        Direkt auf Facebook öffnen <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 0.8rem;"></i>
+                    </a>
                 </div>
+
+                <!-- Datenschutz-Platzhalter vor dem Laden -->
+                <div id="fbConsentBox" style="background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 12px; padding: 2rem 1.25rem; text-align: center;">
+                    <i class="fa-brands fa-facebook" style="font-size: 2.2rem; color: #1877f2; margin-bottom: 0.75rem;"></i>
+                    <h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem; color: var(--text-main);">Facebook-Chronik anzeigen</h3>
+                    <p style="margin: 0 auto 1.25rem auto; font-size: 0.9rem; color: var(--text-muted); line-height: 1.5;">
+                        Beim Laden der Beiträge wird eine Verbindung zu Servern von Meta (Facebook) aufgebaut. Dabei können personenbezogene Daten (z. B. deine IP-Adresse) übertragen werden. Mehr dazu in unserer <a href="datenschutz.html" style="color: var(--primary-color); font-weight: 600;">Datenschutzerklärung</a>.
+                    </p>
+                    <button type="button" onclick="loadFacebookPlugin()" style="background: #1877f2; color: #ffffff; border: none; border-radius: 10px; padding: 0.75rem 1.5rem; font-weight: 700; font-size: 0.95rem; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem;">
+                        <i class="fa-solid fa-eye"></i> Facebook-Beiträge laden
+                    </button>
+                </div>
+
+                <!-- Container für das offizielle Facebook Page Plugin -->
+                <div id="fbPluginContainer" style="display: none; justify-content: center; overflow: hidden;"></div>
             </div>
         </section>
 
@@ -292,7 +311,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/include.js"></script>
 
-    <!-- Script: Lädt Angebote, getrennte News, Termine, Facebook-Posts und Sponsoren direkt aus Supabase -->
+    <!-- Script: Lädt Angebote, Vereins-News, Termine, Facebook-Plugin und Sponsoren -->
     <script>
         const SUPABASE_URL = 'https://ythubjdnercyeyfedsam.supabase.co';
         const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl0aHViamRuZXJjeWV5ZmVkc2FtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM1MjgzNTgsImV4cCI6MjA5OTEwNDM1OH0.loeU2abylobRmPJvuHwdZLbHNyTL4qlKOtIRk-qZp34';
@@ -304,6 +323,24 @@
                 detectSessionInUrl: false
             }
         });
+
+        // --- Facebook Page Plugin (2-Klick-Lösung) ---
+        const FB_PLUGIN_URL = 'https://www.facebook.com/profile.php?id=61589548116172';
+
+        function loadFacebookPlugin() {
+            const consentBox = document.getElementById('fbConsentBox');
+            const container = document.getElementById('fbPluginContainer');
+
+            const availableWidth = Math.min(500, Math.max(280, Math.floor(container.parentElement.clientWidth - 40)));
+            const pluginHeight = 600;
+
+            const src = `https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(FB_PLUGIN_URL)}&tabs=timeline&width=${availableWidth}&height=${pluginHeight}&small_header=true&adapt_container_width=true&hide_cover=false&show_facepile=false`;
+
+            container.innerHTML = `<iframe src="${src}" width="${availableWidth}" height="${pluginHeight}" style="border:none;overflow:hidden;border-radius:10px;" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>`;
+
+            consentBox.style.display = 'none';
+            container.style.display = 'flex';
+        }
 
         function formatDateRange(startStr, endStr) {
             if (!startStr) return 'Demnächst';
@@ -341,7 +378,7 @@
                         <div class="placeholder-box" style="grid-column: 1 / -1;">
                             <i class="fa-solid fa-square-plus" style="font-size: 2.5rem; color: #94a3b8; margin-bottom: 1rem; display: block;"></i>
                             <h3 style="margin: 0 0 0.5rem 0; color: var(--text-main);">Angebote & Initiativen in Vorbereitung</h3>
-                            <p style="margin: 0; max-width: 550px; margin: 0 auto;">Hier werden in Kürze die konkreten Schwerpunkte und Angebote unseres Vereins präsentiert.</p>
+                            <p style="margin: 0 auto; max-width: 550px;">Hier werden in Kürze die konkreten Schwerpunkte und Angebote unseres Vereins präsentiert.</p>
                         </div>
                     `;
                 } else {
@@ -362,7 +399,7 @@
                 console.error("Fehler beim Laden der Angebote:", err);
             }
 
-            // --- 1A. VEREINS-NEWS (Nur manuelle Beiträge, kein Facebook) ---
+            // --- 1. VEREINS-NEWS (Nur manuelle Beiträge, kein Facebook) ---
             const newsGrid = document.getElementById('newsGrid');
             try {
                 const { data: newsData, error } = await supabaseClient
@@ -413,60 +450,6 @@
                 console.error("Fehler beim Laden der Vereins-News:", err);
                 if (newsGrid) {
                     newsGrid.innerHTML = `<div class="card" style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 2rem;"><p>Beiträge konnten nicht geladen werden.</p></div>`;
-                }
-            }
-
-            // --- 1B. FACEBOOK BEITRÄGE (Nur Autor = 'Facebook') ---
-            const facebookGrid = document.getElementById('facebookPostsGrid');
-            try {
-                const { data: fbData, error: fbError } = await supabaseClient
-                    .from('aktuelles')
-                    .select('*')
-                    .eq('autor', 'Facebook')
-                    .order('created_at', { ascending: false })
-                    .limit(3);
-
-                if (fbError) throw fbError;
-
-                if (facebookGrid) {
-                    if (!fbData || fbData.length === 0) {
-                        facebookGrid.innerHTML = `
-                            <div class="card" style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 2.5rem;">
-                                <i class="fa-brands fa-facebook" style="font-size: 2rem; color: #1877f2; margin-bottom: 0.5rem; display: block;"></i>
-                                <p style="margin: 0;">Derzeit sind keine Facebook-Beiträge synchronisiert.</p>
-                            </div>
-                        `;
-                    } else {
-                        let fbHtml = '';
-                        fbData.forEach(item => {
-                            const dateObj = new Date(item.created_at);
-                            const formattedDate = dateObj.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric' });
-                            
-                            const imageElement = item.bild_url 
-                                ? `<div style="height: 200px; width: 100%; border-radius: 12px; margin-bottom: 1rem; background: #f1f5f9; display: flex; align-items: center; justify-content: center; overflow: hidden;"><img src="${item.bild_url}" alt="${item.titel}" style="max-width: 100%; max-height: 100%; object-fit: contain;"></div>` 
-                                : '';
-
-                            fbHtml += `
-                                <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
-                                    <div>
-                                        ${imageElement}
-                                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; font-size: 0.85rem; color: var(--text-muted);">
-                                            <span><i class="fa-solid fa-calendar-days" style="margin-right: 0.2rem;"></i> ${formattedDate}</span>
-                                            <span style="color: #1877f2; font-weight: 600;"><i class="fa-brands fa-facebook"></i> Facebook</span>
-                                        </div>
-                                        <h3 class="card-title" style="font-size: 1.2rem; margin-bottom: 0.75rem;">${item.titel}</h3>
-                                        <p class="card-text" style="font-size: 0.95rem; line-height: 1.5; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">${item.inhalt}</p>
-                                    </div>
-                                </div>
-                            `;
-                        });
-                        facebookGrid.innerHTML = fbHtml;
-                    }
-                }
-            } catch (err) {
-                console.error("Fehler beim Laden der Facebook-Beiträge:", err);
-                if (facebookGrid) {
-                    facebookGrid.innerHTML = `<div class="card" style="grid-column: 1 / -1; text-align: center; color: var(--text-muted); padding: 2rem;"><p>Facebook-Beiträge konnten nicht geladen werden.</p></div>`;
                 }
             }
 
